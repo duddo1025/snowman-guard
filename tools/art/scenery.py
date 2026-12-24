@@ -6,21 +6,21 @@ from canvas import Canvas, sheet
 
 
 def sky(bands, morning):
-    c = Canvas(320, 180)
+    c = Canvas(640, 240)                          # 넓은 화면에서도 모자라지 않게 크게 그린다
     n = len(bands) - 1
-    for y in range(180):
-        t = min(y / 150, .999) * n
-        for x in range(320):
+    for y in range(240):
+        t = min(max(y - 40, 0) / 200, .999) * n
+        for x in range(640):
             c.px(x, y, bands[int(t) + (1 if c.dither(x, y, t - int(t)) else 0)])
     r = random.Random(7)
-    mx, my = 254, 40
+    mx, my = 436, 146
     if morning:
-        c.ellipse(160, 122, 34, 34, "fire5"); c.ellipse(160, 122, 28, 28, "snow4")
+        c.ellipse(320, 196, 34, 34, "fire5"); c.ellipse(320, 196, 28, 28, "snow4")
     else:
-        for _ in range(70):
-            x, y = r.randrange(320), r.randrange(105)
+        for _ in range(190):
+            x, y = r.randrange(640), r.randrange(180)
             c.px(x, y, r.choice(["night5", "snow0", "snow2", "fire5"]))
-        for x, y in ((40, 30), (120, 52), (196, 22), (292, 78), (70, 74)):
+        for x, y in ((60, 60), (150, 130), (210, 80), (290, 120), (356, 70), (455, 140), (520, 50), (600, 110), (245, 24)):
             c.px(x, y, "snow4")
             for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 c.px(x + d[0], y + d[1], "night5")
@@ -34,9 +34,9 @@ def sky(bands, morning):
 
 
 def hills():
-    c = Canvas(480, 180)
+    c = Canvas(760, 180)
     for amp, base, f, body, cap in ((16, 96, .021, "night2", "night3"), (11, 116, .034, "night3", "night4")):
-        for x in range(480):
+        for x in range(760):
             y = base - amp * math.sin(x * f + amp) - amp * .5 * math.sin(x * f * 2.3 + 1)
             for j in range(int(y), 180):
                 d = j - int(y)
@@ -85,14 +85,14 @@ def house(c, x, base, w, h, r):
 
 
 def village():
-    c = Canvas(560, 180)
+    c = Canvas(760, 180)
     r = random.Random(11)
     cols = ("green0", "green0", "green1")
-    for x in range(8, 560, 21):
+    for x in range(8, 760, 21):
         pine(c, x + r.randrange(-6, 6), 151, r.randrange(26, 48), cols, "night5")
-    for x, w, h in ((40, 32, 22), (150, 40, 26), (262, 30, 20), (352, 42, 28), (470, 34, 22)):
+    for x, w, h in ((40, 32, 22), (150, 40, 26), (262, 30, 20), (352, 42, 28), (470, 34, 22), (570, 40, 26), (680, 32, 22)):
         house(c, x, 151, w, h, r)
-    c.rect(0, 148, 560, 32, "night4")
+    c.rect(0, 148, 760, 32, "night4")
     return c
 
 

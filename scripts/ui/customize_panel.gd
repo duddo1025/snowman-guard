@@ -34,13 +34,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	time += delta
+	position.y = floorf((ScreenFit.size.y - Config.SCREEN.y) / 2)
 	preview.play(POSES[int(time / POSE_TIME) % POSES.size()])
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_tap(event.position)
+			_tap(event.position - Vector2(ScreenFit.side_space(), position.y))
 	elif event.is_action_pressed("confirm"):
 		_finish()
 	elif event.is_action_pressed("move_left"):

@@ -3,7 +3,8 @@ extends RefCounted
 ## 게임 숫자 모음. 난이도나 손맛을 바꾸고 싶으면 여기만 고치면 된다.
 
 # 화면과 맵
-const SCREEN := Vector2(320, 180)
+const SCREEN := Vector2(320, 180)  # 기본 크기. 실제 보이는 크기는 ScreenFit.size
+const SNOW_HEIGHT := 56.0        # 화면 아래 눈밭의 높이 (터치 버튼 자리)
 const FRAME := 1.0 / 30.0        # 30프레임 게임의 한 프레임(초)
 const WORLD_WIDTH := 640.0
 const GROUND_Y := 150.0          # 발이 닿는 땅의 높이

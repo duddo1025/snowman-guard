@@ -33,7 +33,7 @@ func reset() -> void:
 	look_side = 0.0
 	look_now = 0.0
 	floor_y = Config.GROUND_Y
-	base = Vector2(window_x, 90)
+	base = Vector2(window_x, rest_y())
 	shake_power = 0.0
 	kick = Vector2.ZERO
 	position = base
@@ -49,11 +49,16 @@ func push(direction: Vector2) -> void:
 
 
 func view_rect() -> Rect2:
-	return Rect2(position - Config.SCREEN / 2, Config.SCREEN)
+	return Rect2((position - ScreenFit.size / 2).floor(), ScreenFit.size)
+
+
+## 땅에 서 있을 때의 카메라 높이. 화면 아래에 눈밭이 일정하게 보이게 한다.
+func rest_y() -> float:
+	return floorf(Config.GROUND_Y + Config.SNOW_HEIGHT - ScreenFit.size.y / 2)
 
 
 func can_see(x: float, margin := 0.0) -> bool:
-	return absf(x - position.x) <= Config.SCREEN.x / 2 + margin
+	return absf(x - position.x) <= ScreenFit.size.x / 2 + margin
 
 
 func _process(delta: float) -> void:
@@ -80,8 +85,8 @@ func _follow(delta: float) -> void:
 		target_x = _boss_view_x()
 	if player.on_floor:
 		floor_y = player.position.y
-	var target_y := 90.0 - (Config.GROUND_Y - floor_y) * Config.CAM_HEIGHT
-	var half := Config.SCREEN.x / 2
+	var target_y := rest_y() - (Config.GROUND_Y - floor_y) * Config.CAM_HEIGHT
+	var half := minf(ScreenFit.size.x, Config.WORLD_WIDTH) / 2
 	target_x = clampf(target_x, half, Config.WORLD_WIDTH - half)
 	var step := Easing.approach(base.x, target_x, Config.CAM_SPEED, delta) - base.x
 	var limit := Config.CAM_MAX_SPEED * delta      # 보스가 나올 때 화면이 휙 돌지 않게 막는다
@@ -99,5 +104,6 @@ func _delayed_position(delta: float) -> Vector2:
 
 func _boss_view_x() -> float:
 	var middle := (boss.position.x + Config.CENTER_X) / 2
+	var room := ScreenFit.size.x / 2 - 24
 	# 플레이어가 화면 밖으로 나가면 안 되므로 플레이어를 우선한다
-	return clampf(middle, player.position.x - 136, player.position.x + 136)
+	return clampf(middle, player.position.x - room, player.position.x + room)

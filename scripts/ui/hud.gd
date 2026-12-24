@@ -7,8 +7,8 @@ const BANNER_TIME := 2.5
 
 var status := _make_label(5, FONT_SIZE)
 var banner := _make_label(44, FONT_SIZE)
-var title := _make_label(12, FONT_SIZE * 2)
-var subtitle := _make_label(42, FONT_SIZE)
+var title := _make_label(3, FONT_SIZE * 2)
+var subtitle := _make_label(27, FONT_SIZE)
 var bars := HpBar.new()
 var player_status := PlayerStatus.new()
 var edges := EdgeAlerts.new()
@@ -31,6 +31,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	offset.x = ScreenFit.side_space()    # 가운데 320칸을 기준으로 놓는다
 	if banner_left > 0.0:
 		banner_left -= delta
 		if banner_left <= 0.0:

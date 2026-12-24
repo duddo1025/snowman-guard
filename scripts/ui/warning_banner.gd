@@ -4,7 +4,7 @@ extends Node2D
 
 enum State { OFF, WAIT, SPLIT }
 
-const SIZE := Vector2(320, 32)
+const SIZE := Vector2(640, 32)
 const CENTER_Y := 78.0
 const SPLIT_TIME := 0.25
 const HOLD_TIME := 0.35
@@ -58,5 +58,5 @@ func _is_lit() -> bool:
 
 func _draw_half(index: int, dy: float, dx: float) -> void:
 	var half := Vector2(SIZE.x, SIZE.y / 2)
-	var at := Vector2(dx, CENTER_Y - half.y + index * half.y + dy).round()
+	var at := Vector2(dx - 160, CENTER_Y - half.y + index * half.y + dy).round()
 	draw_texture_rect_region(Art.BANNER, Rect2(at, half), Rect2(Vector2(0, index * half.y), half))

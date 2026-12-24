@@ -28,7 +28,7 @@ func _process(delta: float) -> void:
 func _roll() -> void:
 	var rock := Rock.new()
 	var camera := phase.stage.camera
-	rock.position = Vector2(camera.position.x + side * (Config.SCREEN.x / 2 + 16), Config.GROUND_Y)
+	rock.position = Vector2(camera.position.x + side * (ScreenFit.size.x / 2 + 16), Config.GROUND_Y)
 	rock.direction = -side
 	rock.player = phase.player
 	rock.snowman = phase.snowman

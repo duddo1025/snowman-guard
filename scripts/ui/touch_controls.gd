@@ -5,9 +5,10 @@ extends Node2D
 
 const CELL := Vector2(36, 36)
 const REACH := 30.0          # 버튼 가운데에서 이만큼 안이면 눌린 것으로 본다
-# 순서는 touch.png의 그림 순서와 같다
+# 화면 아래 모서리에서 떨어진 칸 수. 왼쪽 둘은 왼쪽 끝, 나머지는 오른쪽 끝에서 잰다.
+# 버튼 위치를 바꾸고 싶으면 여기 숫자만 고치면 된다. 순서는 touch.png의 그림 순서와 같다.
 const ACTIONS := ["move_left", "move_right", "jump", "dash", "throw"]
-const CENTERS: Array[Vector2] = [Vector2(21, 161), Vector2(62, 161), Vector2(259, 161), Vector2(300, 121), Vector2(300, 161)]
+const FROM_CORNER: Array[Vector2] = [Vector2(28, 40), Vector2(72, 40), Vector2(72, 40), Vector2(28, 84), Vector2(28, 40)]
 
 var fingers := {}            # 손가락 번호 -> 위치
 var held := {}               # 지금 눌린 동작
@@ -20,6 +21,11 @@ func set_buttons(on: bool, show_throw: bool) -> void:
 	playing = on
 	with_throw = show_throw
 	_update_held()
+
+
+## 화면 크기가 바뀌면 버튼도 다시 그린다
+func _process(_delta: float) -> void:
+	queue_redraw()
 
 
 func _input(event: InputEvent) -> void:
@@ -63,15 +69,20 @@ func _update_held() -> void:
 
 func _button_at(at: Vector2) -> int:
 	# 화면 둘레의 빈 테두리를 만져도 가장 가까운 화면 끝으로 친다
-	var point := at.clamp(Vector2.ZERO, Config.SCREEN)
+	var point := at.clamp(Vector2.ZERO, ScreenFit.size)
 	var best := -1
 	var best_distance := REACH
 	for i in ACTIONS.size():
-		var distance := point.distance_to(CENTERS[i])
+		var distance := point.distance_to(_center(i))
 		if _is_shown(i) and distance < best_distance:
 			best = i
 			best_distance = distance
 	return best
+
+
+func _center(index: int) -> Vector2:
+	var d := FROM_CORNER[index]
+	return Vector2(d.x if index < 2 else ScreenFit.size.x - d.x, ScreenFit.size.y - d.y)
 
 
 func _is_shown(index: int) -> bool:
@@ -84,4 +95,4 @@ func _draw() -> void:
 	for i in ACTIONS.size():
 		if _is_shown(i):
 			var source := Rect2(Vector2(i, 1 if held.has(ACTIONS[i]) else 0) * CELL, CELL)
-			draw_texture_rect_region(Art.TOUCH, Rect2(CENTERS[i] - CELL / 2, CELL), source)
+			draw_texture_rect_region(Art.TOUCH, Rect2(_center(i) - CELL / 2 - Vector2(ScreenFit.side_space(), 0), CELL), source)

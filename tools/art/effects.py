@@ -73,20 +73,20 @@ def icons():
 
 
 def banner():
-    c = Canvas(320, 32)
-    c.rect(0, 0, 320, 32, "fire1"); c.rect(0, 6, 320, 20, "night0")
-    for x in range(-8, 320, 12):
+    c = Canvas(640, 32)
+    c.rect(0, 0, 640, 32, "fire1"); c.rect(0, 6, 640, 20, "night0")
+    for x in range(-8, 640, 12):
         for j in range(5):
             c.rect(x + j, j, 6, 1, "fire4"); c.rect(x + 4 - j, 27 + j, 6, 1, "fire4")
-    im = Image.new("1", (320, 40))
+    im = Image.new("1", (640, 40))
     d = ImageDraw.Draw(im)
     d.fontmode = "1"
     f = ImageFont.truetype(str(ROOT / "assets/fonts/Galmuri11.ttf"), 24)
     b = d.textbbox((0, 0), "W A R N I N G", font=f)
-    d.text((160 - (b[0] + b[2]) // 2, 16 - (b[1] + b[3]) // 2), "W A R N I N G", font=f, fill=1)
-    d.text((161 - (b[0] + b[2]) // 2, 16 - (b[1] + b[3]) // 2), "W A R N I N G", font=f, fill=1)
+    d.text((320 - (b[0] + b[2]) // 2, 16 - (b[1] + b[3]) // 2), "W A R N I N G", font=f, fill=1)
+    d.text((321 - (b[0] + b[2]) // 2, 16 - (b[1] + b[3]) // 2), "W A R N I N G", font=f, fill=1)
     for y in range(32):
-        for x in range(320):
+        for x in range(640):
             if im.getpixel((x, y)):
                 c.px(x, y, "fire5" if y < 16 else "fire4")
     return c

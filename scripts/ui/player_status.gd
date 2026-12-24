@@ -9,6 +9,7 @@ var dash_ready := true
 
 func show_player(player: Player, with_hearts: bool) -> void:
 	show()
+	position.x = -ScreenFit.side_space()
 	hearts = player.hearts
 	hearts_visible = with_hearts
 	dash_ready = player.dash_wait <= 0.0
