@@ -10,6 +10,10 @@ const GROUND_Y := 150.0          # 발이 닿는 땅의 높이
 const CENTER_X := 320.0          # 눈사람이 서 있는 위치
 const PLATFORMS: Array[Rect2] = [Rect2(166, 112, 88, 8), Rect2(386, 112, 88, 8)]
 
+# 소리 크기 (데시벨: 0이 원래 크기, 작을수록 조용함)
+const MUSIC_VOLUME := -9.0
+const SFX_VOLUME := -5.0
+
 # 플레이어 움직임
 const PLAYER_SPEED := 105.0
 const START_CROUCH := 0.08       # 출발 전 웅크리는 초

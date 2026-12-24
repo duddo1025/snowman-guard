@@ -18,6 +18,7 @@ func _ready() -> void:
 	player.threw.connect(_on_player_threw)
 	rocks.phase = self
 	add_child(rocks)
+	Sound.music("defend")
 	hud.touch.set_buttons(true, true)
 	hud.show_banner("불씨로부터 눈사람을 지켜라!")
 
@@ -71,6 +72,7 @@ func _drop_boss() -> void:
 	boss.position = Vector2(Config.CENTER_X + side * 150, Boss.FALL_FROM)
 	boss.player = player
 	boss.landed.connect(hud.warning.split)
+	boss.landed.connect(Sound.music.bind("boss"))
 	boss.spit_ember.connect(func(at: Vector2) -> void: _add_monster(Monster.Kind.EMBER, at.x, 1.0))
 	boss.died.connect(_finish)
 	stage.camera.boss = boss

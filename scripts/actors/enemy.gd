@@ -38,6 +38,7 @@ func take_hit(at: Vector2, direction: int) -> void:
 	hurt_left = HURT_TIME
 	knock_left = KNOCK_TIME
 	knock_direction = direction
+	Sound.play("hit")
 	sprite.flash(flash_time, flash_color)
 	Fx.current.hit(at, direction, Config.SNOWBALL_DAMAGE, hit_power)
 	if hp <= 0:

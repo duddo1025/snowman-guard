@@ -80,6 +80,9 @@ func take_damage(from_x: float) -> bool:
 	thrower.cancel()
 	look.sprite.flash(0.1)
 	Fx.current.hit(position - Vector2(0, 14), direction, 1, 2.0)
+	Sound.play("hurt")
+	if hearts <= 0:
+		Sound.play("stun")
 	_set_state(State.HURT if hearts > 0 else State.STUN)
 	return true
 
@@ -127,6 +130,8 @@ func _update_state(axis: float, delta: float) -> void:
 		State.RUN:
 			if axis == 0.0:
 				slide_from = velocity.x
+				if on_floor and absf(slide_from) > 60.0:
+					Sound.play("slide")
 				_set_state(State.SLIDE)
 			else:
 				if signf(axis) != facing:
@@ -179,6 +184,7 @@ func _start_dash() -> void:
 	dash_wait = Config.DASH_COOLDOWN
 	ghosts_left = Config.GHOST_COUNT
 	thrower.cancel()
+	Sound.play("dash")
 	_set_state(State.DASH)
 	look.update_look()
 	Fx.current.particles.snow_puff(position, -facing, 8, 80.0)
@@ -199,6 +205,7 @@ func _try_jump() -> void:
 		jump_buffer = 0.0
 		coyote = 0.0
 		velocity.y = -Config.JUMP_SPEED
+		Sound.play("jump")
 		on_floor = false
 		Fx.current.particles.snow_puff(position, 0, 6)
 
@@ -216,6 +223,7 @@ func _move(delta: float) -> void:
 		position.y = floor_y
 		if not on_floor and air_time > 0.15:
 			look.landed()
+			Sound.play("land")
 			Fx.current.particles.snow_puff(position, 0, 8, 60.0)
 		velocity.y = 0.0
 		on_floor = true

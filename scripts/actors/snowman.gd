@@ -34,7 +34,9 @@ func show_sample() -> void:
 func add_snow() -> void:
 	snow += 1
 	var next := 3 if snow >= Config.SNOWMAN_LARGE_AT else 2 if snow >= Config.SNOWMAN_MEDIUM_AT else 1
+	Sound.play("catch", 1.0 + 0.04 * (snow % 8))   # 모을수록 음이 올라간다
 	if next != stage:
+		Sound.play("grow")
 		Fx.current.particles.snow_puff(position, 0, 24, 80.0)
 		Fx.current.camera.shake(2.0)
 	_set_stage(next)
@@ -54,6 +56,7 @@ func take_damage(amount: int, direction: int) -> void:
 	var middle := position - Vector2(0, 14 + stage * 6)
 	sprite.flash(0.1)
 	_pose("squash")
+	Sound.play("melt")
 	Fx.current.hitstop(2)
 	Fx.current.camera.shake(3.0)
 	Fx.current.particles.burst(middle, 10, Particles.SNOW)

@@ -83,6 +83,7 @@ func _update_look() -> void:
 
 
 func _on_killed() -> void:
+	Sound.play("kill", 1.0 if kind == Kind.EMBER else 0.7)
 	Fx.current.particles.burst(position - Vector2(0, 9), 14, Particles.FIRE)
 	_vanish()
 

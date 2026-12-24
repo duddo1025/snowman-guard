@@ -88,6 +88,7 @@ func _set_state(next: State, anim: String) -> void:
 
 
 func _start_hop() -> void:
+	Sound.play("boss_jump")
 	var side := signf(position.x - snowman.position.x)
 	var stop_x := snowman.position.x + side * _reach()
 	hop_from = position.x
@@ -102,6 +103,7 @@ func _reach() -> float:
 func _land(power: float) -> void:
 	position.y = Config.GROUND_Y
 	_set_state(State.LAND, "land")
+	Sound.play("boss_land")
 	Fx.current.slam(position, power)
 	var near := absf(player.position.x - position.x) <= Config.BOSS_SHOCK_RANGE
 	if near and player.position.y > Config.GROUND_Y - 6:
@@ -115,6 +117,8 @@ func _hurt_snowman() -> void:
 
 func _on_killed() -> void:
 	_set_state(State.DYING, "hurt")
+	Sound.music("")
+	Sound.play("boss_die")
 	Fx.current.hitstop(8)
 	Fx.current.camera.shake(8.0)
 

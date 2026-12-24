@@ -13,11 +13,14 @@ func _ready() -> void:
 	player.stop()
 	hud.touch.set_buttons(false, false)
 	if won:
+		Sound.music("ending")
 		player.cheering = true
 		snowman.celebrate()
 		stage.background.set_morning(true)
 		hud.show_title("메리 크리스마스", "")
 	else:
+		Sound.music("")
+		Sound.play("lose")
 		hud.show_title("눈사람이 녹았어요", "눌러서 다시 도전")
 
 

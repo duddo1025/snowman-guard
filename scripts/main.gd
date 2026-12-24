@@ -9,6 +9,7 @@ var phase: Phase
 func _ready() -> void:
 	InputSetup.register()
 	Outfit.load_saved()
+	add_child(Sound.new())
 	stage = Stage.new()
 	hud = Hud.new()
 	add_child(stage)

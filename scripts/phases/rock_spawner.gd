@@ -21,6 +21,7 @@ func _process(delta: float) -> void:
 		warning_left = Config.ROCK_WARNING
 		# 플레이어가 있는 쪽 바깥에서 굴러온다
 		side = -1 if phase.player.position.x < Config.CENTER_X else 1
+		Sound.play("alert")
 		phase.hud.edges.start_alert(side)
 
 

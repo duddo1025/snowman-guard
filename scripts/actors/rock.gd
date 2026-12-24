@@ -38,6 +38,7 @@ func _process(delta: float) -> void:
 
 
 func _break() -> void:
+	Sound.play("rock_break")
 	Fx.current.camera.shake(3.0)
 	Fx.current.particles.burst(position - Vector2(0, 9), 16, Particles.STONE, 100.0)
 	queue_free()

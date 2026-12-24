@@ -25,6 +25,7 @@ func _process(delta: float) -> void:
 		Step.WINDUP:
 			if step_time >= Config.THROW_WINDUP:
 				_go(Step.SMEAR)
+				Sound.play("throw")
 				player.threw.emit(player.position + Vector2(12 * player.facing, -13), player.facing)
 		Step.SMEAR:
 			if step_time >= Config.THROW_SMEAR:

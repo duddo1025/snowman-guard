@@ -10,6 +10,7 @@ var spawn_timer := 0.0
 
 func _ready() -> void:
 	player.can_move = true
+	Sound.music("collect")
 	hud.touch.set_buttons(true, false)
 	hud.show_banner("눈을 모아 눈사람을 만들자!")
 

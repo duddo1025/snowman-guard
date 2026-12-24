@@ -65,17 +65,20 @@ func _tap(at: Vector2) -> void:
 
 
 func _finish() -> void:
+	Sound.play("ui_ok")
 	set_process_unhandled_input(false)
 	get_viewport().set_input_as_handled()
 	done.emit()
 
 
 func _select(index: int) -> void:
+	Sound.play("ui_move", 0.8)
 	selected = posmod(index, Outfit.PARTS.size())
 	queue_redraw()
 
 
 func _change(index: int, step: int) -> void:
+	Sound.play("ui_move")
 	selected = index
 	Outfit.change(Outfit.PARTS[index], step)
 	_refresh()

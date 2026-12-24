@@ -10,6 +10,8 @@ var time := 0.0
 
 func _ready() -> void:
 	warning.start()
+	Sound.music("")
+	Sound.play("warning")
 
 
 func _process(delta: float) -> void:
