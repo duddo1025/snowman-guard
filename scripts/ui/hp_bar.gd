@@ -3,7 +3,7 @@ extends Node2D
 ## 눈사람과 보스의 체력 막대. 줄어든 만큼은 잠깐 노랗게 남았다가 따라 줄어든다.
 
 const SNOWMAN_RECT := Rect2(110, 20, 100, 7)
-const BOSS_RECT := Rect2(70, 166, 180, 8)
+const BOSS_RECT := Rect2(90, 166, 140, 8)
 
 var snowman_now := 1.0
 var snowman_late := 1.0

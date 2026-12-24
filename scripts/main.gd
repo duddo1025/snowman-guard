@@ -1,5 +1,5 @@
 extends Node2D
-## 게임 순서 담당: 시작 화면 -> 눈 모으기 -> 지키기(보스) -> 결과 -> 시작 화면
+## 게임 순서 담당: 시작 화면 -> 꾸미기 -> 눈 모으기 -> 지키기(보스) -> 결과 -> 시작 화면
 
 var stage: Stage
 var hud: Hud
@@ -8,6 +8,7 @@ var phase: Phase
 
 func _ready() -> void:
 	InputSetup.register()
+	Outfit.load_saved()
 	stage = Stage.new()
 	hud = Hud.new()
 	add_child(stage)
@@ -26,7 +27,11 @@ func _change_phase(next: Phase, on_finished: Callable) -> void:
 
 func _go_title() -> void:
 	stage.reset()
-	_change_phase(TitlePhase.new(), _go_collect)
+	_change_phase(TitlePhase.new(), _go_customize)
+
+
+func _go_customize() -> void:
+	_change_phase(CustomizePhase.new(), _go_collect)
 
 
 func _go_collect() -> void:

@@ -5,7 +5,7 @@ from palette import COLORS, ROOT
 
 S = ROOT / "assets/sprites"
 CELLS = {"player": (40, 36), "ember": (28, 28), "log": (44, 40), "boss": (96, 100), "rock": (24, 24),
-         "snowman": (56, 64), "spark": (48, 48), "ring": (64, 64), "ring_floor": (128, 32), "ground": (16, 48)}
+         "snowman": (56, 64), "spark": (48, 48), "ring": (64, 64), "ring_floor": (128, 32), "ground": (16, 48), "touch": (36, 36)}
 
 
 def gray(c):
@@ -23,7 +23,7 @@ for f in sorted(S.glob("*.png")):
     half += sum(p[3] < 255 for p in ps)
     if f.stem in CELLS:
         w, h = Image.open(f).size
-        good = w % CELLS[f.stem][0] == 0 and h == CELLS[f.stem][1]
+        good = w % CELLS[f.stem][0] == 0 and h % CELLS[f.stem][1] == 0
         ok &= good
         print(f"칸 {f.stem:10} {CELLS[f.stem]} x {w // CELLS[f.stem][0]}장 {'OK' if good else '어긋남'}")
 print("쓴 색", len(used), "/ 팔레트", len(COLORS), "/ 팔레트 밖", len(used - set(COLORS.values())), "/ 반투명 점", half)

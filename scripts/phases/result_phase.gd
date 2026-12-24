@@ -11,6 +11,7 @@ var won := false
 func _ready() -> void:
 	won = snowman.hp > 0
 	player.stop()
+	hud.touch.set_buttons(false, false)
 	if won:
 		player.cheering = true
 		snowman.celebrate()

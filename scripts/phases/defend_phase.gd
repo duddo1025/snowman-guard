@@ -18,6 +18,7 @@ func _ready() -> void:
 	player.threw.connect(_on_player_threw)
 	rocks.phase = self
 	add_child(rocks)
+	hud.touch.set_buttons(true, true)
 	hud.show_banner("불씨로부터 눈사람을 지켜라!")
 
 

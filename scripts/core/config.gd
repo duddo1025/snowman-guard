@@ -83,5 +83,10 @@ const WARNING_SPLIT := 70.0      # 갈라져 벌어지는 칸 수
 
 # 카메라
 const CAM_DELAY := 0.1           # 플레이어보다 늦게 따라오는 초
-const CAM_WINDOW := 22.0         # 가운데에서 이만큼은 움직여도 카메라 고정
-const CAM_LOOK_AHEAD := 42.0     # 가는 쪽을 더 보여주는 칸 수
+const CAM_WINDOW := 60.0         # 가운데에서 이만큼은 움직여도 카메라 고정
+const CAM_LOOK_AHEAD := 14.0     # 가는 쪽을 더 보여주는 칸 수
+const CAM_SPEED := 3.0           # 작을수록 카메라가 천천히 따라온다
+const CAM_MAX_SPEED := 120.0     # 1초에 이 칸 수보다 빨리 움직이지 않는다
+const CAM_HEIGHT := 0.2          # 발판에 올랐을 때 위로 따라가는 비율
+const CAM_SHAKE := 0.45          # 화면 흔들림 세기 (0이면 끔)
+const CAM_SHAKE_MAX := 3.0       # 아무리 큰 충격도 이 칸 수까지만 흔들린다

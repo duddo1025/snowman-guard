@@ -13,8 +13,8 @@ config_version=5
 config/name="눈사람 지키기"
 config/version="0.2.0"
 run/main_scene="res://scenes/main.tscn"
-run/max_fps=30
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=30
 boot_splash/bg_color=Color(0.102, 0.071, 0.188, 1)
 boot_splash/show_image=false
 

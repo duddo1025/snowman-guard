@@ -92,5 +92,37 @@ def banner():
     return c
 
 
+def touch():
+    """아이폰 버튼: 왼쪽, 오른쪽, 점프, 대시, 던지기 / 윗줄 보통, 아랫줄 눌림"""
+    out = Canvas(36 * 5, 72)
+    for k in range(5):
+        for down in (0, 1):
+            c = Canvas(36, 36)
+            for x, y in c.inside(18, 18, 16, 16):
+                if down or c.dither(x, y, .5):
+                    c.px(x, y, "night4" if down else "night1")
+            for x, y in c.inside(18, 18, 17, 17):
+                if ((x + .5 - 18) / 15.5) ** 2 + ((y + .5 - 18) / 15.5) ** 2 > 1:
+                    c.px(x, y, "fire5" if down else "snow2")
+            i = Canvas(36, 36)
+            if k < 3:
+                for j in range(8):
+                    for q in range(-j, j + 1):
+                        x, y = ((13 + j, 18 + q), (22 - j, 18 + q), (18 + q, 13 + j))[k]
+                        i.px(x, y, "snow4")
+            elif k == 3:
+                for ox in (0, 7):
+                    for q in range(-6, 7):
+                        i.rect(17 + ox - abs(q) - 2, 18 + q, 3, 1, "fire5")
+            else:
+                i.ball(19, 18, 6, 6, "snow1", "snow3", "snow4")
+                for y, n in ((14, 4), (18, 5), (22, 4)):
+                    i.rect(11 - n, y, n, 1, "blue2")
+            i.outline("night0")
+            c.paste(i, 0, 0)
+            out.paste(c, k * 36, down * 36)
+    return out
+
+
 def build():
-    return {"spark": spark(), "ring": ring(64, 64), "ring_floor": ring(128, 32), "banner": banner(), **icons()}
+    return {"spark": spark(), "ring": ring(64, 64), "ring_floor": ring(128, 32), "banner": banner(), "touch": touch(), **icons()}

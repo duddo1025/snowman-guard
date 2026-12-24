@@ -6,6 +6,7 @@ extends RefCounted
 static func spawn(parent: Node, source: GameSprite, at: Vector2) -> void:
 	var ghost := GameSprite.create(source.sheet)
 	ghost.play(source.anim)
+	ghost.set_row(source.row)
 	ghost.flip_h = source.flip_h
 	ghost.position = at.round()
 	ghost.set_process(false)          # 찍힌 순간의 자세로 멈춰 있는다

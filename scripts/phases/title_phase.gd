@@ -13,5 +13,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if Hud.is_confirm(event):
 		hud.clear()
 		snowman.reset()
+		get_viewport().set_input_as_handled()   # 같은 입력으로 꾸미기까지 넘기지 않게 한다
 		Fx.current.particles.burst(snowman.position - Vector2(0, 24), 50, Particles.SNOW, 110.0)
 		finished.emit()

@@ -40,12 +40,12 @@ func reset() -> void:
 
 
 func shake(power: float) -> void:
-	shake_power = maxf(shake_power, power)
+	shake_power = maxf(shake_power, minf(power * Config.CAM_SHAKE, Config.CAM_SHAKE_MAX))
 
 
 ## 때린 방향으로 카메라를 툭 민다
 func push(direction: Vector2) -> void:
-	kick += direction
+	kick = (kick + direction * Config.CAM_SHAKE).limit_length(Config.CAM_SHAKE_MAX)
 
 
 func view_rect() -> Rect2:
@@ -74,16 +74,19 @@ func _follow(delta: float) -> void:
 	elif seen.x < window_x - Config.CAM_WINDOW:
 		window_x = seen.x + Config.CAM_WINDOW
 		look_side = -1.0
-	look_now = Easing.approach(look_now, look_side * Config.CAM_LOOK_AHEAD, 4.0, delta)
+	look_now = Easing.approach(look_now, look_side * Config.CAM_LOOK_AHEAD, 1.5, delta)
 	var target_x := window_x + look_now
 	if is_instance_valid(boss):
-		target_x = Easing.approach(base.x, _boss_view_x(), 5.0, delta)
+		target_x = _boss_view_x()
 	if player.on_floor:
 		floor_y = player.position.y
-	var target_y := 90.0 - (Config.GROUND_Y - floor_y) * 0.6
+	var target_y := 90.0 - (Config.GROUND_Y - floor_y) * Config.CAM_HEIGHT
 	var half := Config.SCREEN.x / 2
-	base.x = clampf(target_x, half, Config.WORLD_WIDTH - half)
-	base.y = Easing.approach(base.y, target_y, 7.0, delta)
+	target_x = clampf(target_x, half, Config.WORLD_WIDTH - half)
+	var step := Easing.approach(base.x, target_x, Config.CAM_SPEED, delta) - base.x
+	var limit := Config.CAM_MAX_SPEED * delta      # 보스가 나올 때 화면이 휙 돌지 않게 막는다
+	base.x += clampf(step, -limit, limit)
+	base.y = Easing.approach(base.y, target_y, Config.CAM_SPEED, delta)
 
 
 func _delayed_position(delta: float) -> Vector2:

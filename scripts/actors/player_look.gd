@@ -18,6 +18,12 @@ var time := 0.0
 func _ready() -> void:
 	sprite.position.y = 1
 	add_child(sprite)
+	wear_outfit()
+
+
+## 꾸미기에서 고른 모습으로 바꾼다
+func wear_outfit() -> void:
+	sprite.set_row(Outfit.row())
 
 
 func landed() -> void:

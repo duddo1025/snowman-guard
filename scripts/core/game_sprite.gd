@@ -10,6 +10,7 @@ const SHADER := preload("res://assets/shaders/sprite_fx.gdshader")
 var sheet: Dictionary
 var anim := ""
 var time := 0.0
+var row := 0          # 그림 파일의 몇 번째 줄을 쓰는지 (꾸미기)
 var flash_left := 0.0
 
 
@@ -31,6 +32,11 @@ func play(next: String) -> void:
 		return
 	anim = next
 	time = 0.0
+	_update_region()
+
+
+func set_row(value: int) -> void:
+	row = value
 	_update_region()
 
 
@@ -69,4 +75,4 @@ func _process(delta: float) -> void:
 
 
 func _update_region() -> void:
-	region_rect = Rect2(Vector2(current_frame() * sheet.cell.x, 0), sheet.cell)
+	region_rect = Rect2(Vector2(current_frame() * sheet.cell.x, row * sheet.cell.y), sheet.cell)

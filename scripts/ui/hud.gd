@@ -13,6 +13,7 @@ var bars := HpBar.new()
 var player_status := PlayerStatus.new()
 var edges := EdgeAlerts.new()
 var warning := WarningBanner.new()
+var touch := TouchControls.new()
 var banner_left := 0.0
 
 
@@ -24,7 +25,7 @@ static func is_confirm(event: InputEvent) -> bool:
 
 
 func _ready() -> void:
-	for node: Node in [edges, bars, player_status, status, banner, title, subtitle, warning]:
+	for node: Node in [touch, edges, bars, player_status, status, banner, title, subtitle, warning]:
 		add_child(node)
 	clear()
 

@@ -30,9 +30,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var nudge := 1 if int(time * 4) % 2 == 0 else 0
 	if left:
-		draw_texture(Art.ARROW, Vector2(4 + nudge, 124))
+		draw_texture(Art.ARROW, Vector2(4 + nudge, 96))
 	if right:
-		draw_texture_rect(Art.ARROW, Rect2(310 - nudge, 124, -6, 9), false)
+		draw_texture_rect(Art.ARROW, Rect2(310 - nudge, 96, -6, 9), false)
 	if alert_side != 0 and int(time * 10) % 2 == 0:
 		var x := 14 if alert_side < 0 else 301
-		draw_texture(Art.ALERT, Vector2(x, 124))
+		draw_texture(Art.ALERT, Vector2(x, 96))

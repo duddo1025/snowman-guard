@@ -6,8 +6,54 @@ from canvas import Canvas, sheet
 W, H = 40, 36
 CX, FOOT = 20, 35
 SKIN = ("skin0", "skin1", "skin2")
-COAT = ("blue0", "blue1", "blue2")
 HAT = ("fire1", "fire2", "fire3")
+COATS = (("blue0", "blue1", "blue2"), ("fire1", "pink0", "skin2"), ("green1", "green2", "green3"), ("snow0", "snow2", "snow4"))
+HAIRS = ("short", "long", "tails")
+HATS = ("beanie", "santa", "deer")
+COAT, HAIR, HATKIND = COATS[0], "short", "beanie"      # 지금 그리는 차림
+
+
+def back_hair(c, x, y, rx, ry):
+    """머리 뒤로 내려오는 긴 머리와 양갈래"""
+    if HAIR == "long":
+        for j in range(round(ry * 2)):
+            c.rect(x - rx - (j > 3), y - 2 + j, 6 - (j > ry * 2 - 3), 1, "wood1" if j % 5 == 4 else "wood2")
+    elif HAIR == "tails":
+        c.ball(x - rx - 2, y + 5, 2.3, 4.5, "wood1", "wood2", "wood3")
+        c.rect(x - rx - 1, y - 1, 3, 2, "pink0")
+
+
+def front_hair(c, x, y, rx, ry):
+    if HAIR == "long":
+        c.rect(x - rx + 1, y, 3, ry + 3, "wood2"); c.rect(x - rx + 1, y, 1, ry + 3, "wood1")
+    elif HAIR == "tails":
+        c.ball(x + rx + 1, y + 6, 1.6, 3.5, "wood1", "wood2", "wood3")
+        c.rect(x + rx - 1, y, 2, 2, "pink0")
+
+
+def hat(c, x, y, rx, ry):
+    brim = round(y - ry * .42)
+    if HATKIND == "deer":
+        for s in (-1, 1):
+            bx, by = round(x + s * 4), round(y - ry)
+            c.line(bx, by, bx + s * 2, by - 6, "wood3", 2)
+            c.line(bx + s, by - 2, bx + s * 4, by - 4, "wood3")
+            c.rect(bx + s * 5 - 1, by + 1, 3, 3, "wood2")
+        c.rect(x - rx + 1, brim - 2, rx * 2 - 1, 2, "fire2")
+        c.rect(x + 1, brim - 3, 3, 3, "fire4")
+        return
+    for px, py in c.inside(x, y - 1, rx + .5, ry + 1):
+        u, v = (px + .5 - x) / rx, (py + .5 - y) / ry
+        if v < -.42:
+            c.px(px, py, HAT[0] if u < -.45 else HAT[2] if u > .35 else HAT[1])
+    if HATKIND == "santa":                       # 뒤로 접혀 내려오는 고깔
+        for i in range(9):
+            c.rect(x - 2 - i, y - ry - 2 + i * i * .11, 4, 5 - i * .35, HAT[0] if i > 5 else HAT[1])
+        c.ball(x - 11, y - ry + 7, 2.5, 2.5, "snow1", "snow3", "snow4")
+    else:
+        c.ball(x - 1, y - ry - 1.5, 2.5, 2.5, "snow1", "snow3", "snow4")
+    c.rect(x - rx + .5, brim - 1, rx * 2, 2, "snow3")
+    c.rect(x - rx + .5, brim, rx * .8, 1, "snow1")
 
 
 def draw(hx=0, hy=0, hrx=7.5, hry=6.5, bw=11, bh=8, by=0, feet=((-3, 0), (3, 0)),
@@ -18,14 +64,15 @@ def draw(hx=0, hy=0, hrx=7.5, hry=6.5, bw=11, bh=8, by=0, feet=((-3, 0), (3, 0))
     bx = CX + lean
     head_y = top - hry + 2 + hy
     head_x = bx + 1 + hx
+    back_hair(c, head_x, head_y, hrx, hry)
     # 목도리 꼬리 (뒤)
     c.line(bx - 2, top + 1, bx + tail[0], top + tail[1], "fire3", 2)
     c.rect(bx + tail[0] - 1, top + tail[1], 2, 3, "fire4")
     # 뒤쪽 팔과 발
-    c.line(bx - 2, top + 3, bx + arm_b[0], base + arm_b[1] + 5, "blue0", 2)
+    c.line(bx - 2, top + 3, bx + arm_b[0], base + arm_b[1] + 5, COAT[0], 2)
     c.ellipse(bx + arm_b[0] + .5, base + arm_b[1] + 6, 2, 2, "fire1")
     for i, (fx, lift) in enumerate(feet):
-        c.rect(CX + fx - 2, FOOT - 4 - lift, 4, 2, "blue0" if i == 0 else "wood1")
+        c.rect(CX + fx - 2, FOOT - 4 - lift, 4, 2, COAT[0] if i == 0 else "wood1")
         c.rect(CX + fx - 2, FOOT - 3 - lift, 5, 2, "wood1" if i == 0 else "wood2")
     # 몸통
     for y in range(int(bh)):
@@ -44,15 +91,8 @@ def draw(hx=0, hy=0, hrx=7.5, hry=6.5, bw=11, bh=8, by=0, feet=((-3, 0), (3, 0))
             c.px(x, y, "wood1" if u < -.6 else "wood2")
         elif v < .08 and u > .55:
             c.px(x, y, "wood3")
-    # 털모자
-    for x, y in c.inside(head_x, head_y - 1, hrx + .5, hry + 1):
-        u, v = (x + .5 - head_x) / hrx, (y + .5 - head_y) / hry
-        if v < -.42:
-            c.px(x, y, HAT[0] if u < -.45 else HAT[2] if u > .35 else HAT[1])
-    by_ = round(head_y - hry * .42)
-    c.rect(head_x - hrx + .5, by_ - 1, hrx * 2, 2, "snow3")
-    c.rect(head_x - hrx + .5, by_, hrx * .8, 1, "snow1")
-    c.ball(head_x - 1, head_y - hry - 1.5, 2.5, 2.5, "snow1", "snow3", "snow4")
+    hat(c, head_x, head_y, hrx, hry)
+    front_hair(c, head_x, head_y, hrx, hry)
     # 얼굴
     ex, ey = int(head_x), int(round(head_y + hry * .18))
     if eye == "open":
@@ -75,7 +115,7 @@ def draw(hx=0, hy=0, hrx=7.5, hry=6.5, bw=11, bh=8, by=0, feet=((-3, 0), (3, 0))
     c.px(ex - 2, ey + 3, "pink0"); c.px(ex - 1, ey + 3, "pink0"); c.px(ex + 5, ey + 3, "pink0")
     # 목도리와 앞팔
     c.rect(bx - 4, top, 10, 2, "fire4"); c.rect(bx - 4, top + 1, 4, 1, "fire3")
-    c.line(bx + 1, top + 3, bx + arm_f[0], base + arm_f[1] + 5, "blue1", 2)
+    c.line(bx + 1, top + 3, bx + arm_f[0], base + arm_f[1] + 5, COAT[1], 2)
     c.ball(bx + arm_f[0] + 1, base + arm_f[1] + 6, 2, 2, "fire1", "fire2", "fire2")
     c.outline("night0")
     if smear:
@@ -95,7 +135,7 @@ def throw_smear(c):
 def dash_smear(c):
     """대시: 뒤로 길게 번진 선"""
     for y, n, col in ((8, 10, "fire2"), (12, 7, "snow3"), (15, 13, "wood2"), (19, 9, "skin2"),
-                      (23, 14, "fire4"), (26, 11, "blue1"), (29, 12, "blue2")):
+                      (23, 14, "fire4"), (26, 11, COAT[1]), (29, 12, COAT[2])):
         for x in range(CX - 7 - n, CX - 6):
             if (x, y) not in c.p or c.p[x, y] == "night0":
                 c.px(x, y, col)
@@ -141,4 +181,14 @@ def frames():
 
 
 def build():
-    return {"player": sheet(frames())}
+    """줄 번호 = 머리 x 12 + 모자 x 4 + 옷 (scripts/core/outfit.gd와 같은 순서)"""
+    global COAT, HAIR, HATKIND
+    rows = []
+    for HAIR in HAIRS:
+        for HATKIND in HATS:
+            for COAT in COATS:
+                rows.append(sheet(frames()))
+    out = Canvas(rows[0].w, H * len(rows))
+    for i, row in enumerate(rows):
+        out.paste(row, 0, i * H)
+    return {"player": out}
