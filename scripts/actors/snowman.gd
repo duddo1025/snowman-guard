@@ -2,14 +2,20 @@ class_name Snowman
 extends Node2D
 ## 눈사람: 모은 눈의 양이 크기와 체력이 된다. position은 바닥 가운데다.
 
-# 크기 단계별 너비와 높이: 없음, 작음, 중간, 큼
-const SIZES: Array[Vector2] = [Vector2.ZERO, Vector2(18, 22), Vector2(26, 34), Vector2(34, 46)]
+const HALF_WIDTHS := [0.0, 10.0, 14.0, 19.0]
+const POSE_TIME := 0.12
 
 var snow := 0
 var hp := 0
 var max_hp := 0
 var stage := 0
-var flash := 0.0
+var pose_left := 0.0
+var sprite := GameSprite.create(Art.SNOWMAN)
+
+
+func _ready() -> void:
+	sprite.position.y = 1
+	add_child(sprite)
 
 
 func reset() -> void:
@@ -20,14 +26,19 @@ func reset() -> void:
 	_set_stage(0)
 
 
+## 시작 화면에 다 만든 눈사람을 보여준다
+func show_sample() -> void:
+	_set_stage(3)
+
+
 func add_snow() -> void:
 	snow += 1
-	if snow >= Config.SNOWMAN_LARGE_AT:
-		_set_stage(3)
-	elif snow >= Config.SNOWMAN_MEDIUM_AT:
-		_set_stage(2)
-	else:
-		_set_stage(1)
+	var next := 3 if snow >= Config.SNOWMAN_LARGE_AT else 2 if snow >= Config.SNOWMAN_MEDIUM_AT else 1
+	if next != stage:
+		Fx.current.particles.snow_puff(position, 0, 24, 80.0)
+		Fx.current.camera.shake(2.0)
+	_set_stage(next)
+	_pose("stretch")
 
 
 func start_defend() -> void:
@@ -36,38 +47,54 @@ func start_defend() -> void:
 	_set_stage(maxi(stage, 1))
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, direction: int) -> void:
+	if hp <= 0:
+		return
 	hp = maxi(hp - amount, 0)
-	flash = 0.12
+	var middle := position - Vector2(0, 14 + stage * 6)
+	sprite.flash(0.1)
+	_pose("squash")
+	Fx.current.hitstop(2)
+	Fx.current.camera.shake(3.0)
+	Fx.current.particles.burst(middle, 10, Particles.SNOW)
+	Fx.current.number(middle + Vector2(direction * 6, 0), amount, Palette.C.blue2)
 	if hp == 0:
+		Fx.current.slam(position, 3.0)
+		Fx.current.particles.burst(middle, 50, Particles.SNOW, 120.0)
 		_set_stage(0)
-	queue_redraw()
+
+
+## 엔딩에서는 다친 눈사람도 웃는다
+func celebrate() -> void:
+	hp = max_hp
+	_rest()
+	_pose("stretch")
 
 
 func half_width() -> float:
-	return SIZES[stage].x / 2
+	return HALF_WIDTHS[stage]
 
 
 func _set_stage(value: int) -> void:
 	stage = value
-	queue_redraw()
+	sprite.visible = stage > 0
+	_rest()
+
+
+func _pose(pose: String) -> void:
+	pose_left = POSE_TIME
+	if stage > 0:
+		sprite.play(pose + str(stage))
+
+
+func _rest() -> void:
+	if stage > 0:
+		var worried := max_hp > 0 and hp < max_hp * 0.4
+		sprite.play(("sad" if worried else "idle") + str(stage))
 
 
 func _process(delta: float) -> void:
-	if flash > 0.0:
-		flash -= delta
-		if flash <= 0.0:
-			queue_redraw()
-
-
-func _draw() -> void:
-	if stage == 0:
-		return
-	var s := SIZES[stage]
-	var body_h := roundf(s.y * 0.6)
-	var head_w := roundf(s.x * 0.35) * 2
-	var color: Color = Palette.C.fire4 if flash > 0.0 else Palette.C.snow3
-	draw_rect(Rect2(-s.x / 2, -body_h, s.x, body_h), color)
-	draw_rect(Rect2(-head_w / 2, -s.y, head_w, s.y - body_h), color)
-	draw_rect(Rect2(-4, -s.y + 4, 2, 2), Palette.C.night0)
-	draw_rect(Rect2(2, -s.y + 4, 2, 2), Palette.C.night0)
+	if pose_left > 0.0:
+		pose_left -= delta
+		if pose_left <= 0.0:
+			_rest()

@@ -5,7 +5,9 @@ extends RefCounted
 const KEYS := {
 	"move_left": [KEY_LEFT, KEY_A],
 	"move_right": [KEY_RIGHT, KEY_D],
-	"throw": [KEY_SPACE],
+	"jump": [KEY_UP, KEY_W],
+	"dash": [KEY_SHIFT, KEY_X],
+	"throw": [KEY_SPACE, KEY_Z],
 	"confirm": [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE],
 }
 

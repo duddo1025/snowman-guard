@@ -1,21 +1,17 @@
 extends Node2D
-## 게임 순서 담당: 시작 화면 -> 눈 모으기 -> 지키기 -> 결과 -> 시작 화면
+## 게임 순서 담당: 시작 화면 -> 눈 모으기 -> 지키기(보스) -> 결과 -> 시작 화면
 
-var background: Background
-var snowman: Snowman
-var player: Player
+var stage: Stage
 var hud: Hud
 var phase: Phase
 
 
 func _ready() -> void:
 	InputSetup.register()
-	background = Background.new()
-	snowman = Snowman.new()
-	player = Player.new()
+	stage = Stage.new()
 	hud = Hud.new()
-	for node: Node in [background, snowman, player, hud]:
-		add_child(node)
+	add_child(stage)
+	add_child(hud)
 	_go_title()
 
 
@@ -23,14 +19,13 @@ func _change_phase(next: Phase, on_finished: Callable) -> void:
 	if phase:
 		phase.queue_free()
 	phase = next
-	phase.setup(player, snowman, hud)
+	phase.setup(stage, hud)
 	phase.finished.connect(on_finished, CONNECT_ONE_SHOT)
-	add_child(phase)
+	stage.add_child(phase)
 
 
 func _go_title() -> void:
-	snowman.reset()
-	player.reset()
+	stage.reset()
 	_change_phase(TitlePhase.new(), _go_collect)
 
 

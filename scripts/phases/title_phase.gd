@@ -4,12 +4,14 @@ extends Phase
 
 
 func _ready() -> void:
-	player.can_move = false
-	player.can_throw = false
+	player.stop()
+	snowman.show_sample()
 	hud.show_title("눈사람 지키기", "눌러서 시작")
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Hud.is_confirm(event):
 		hud.clear()
+		snowman.reset()
+		Fx.current.particles.burst(snowman.position - Vector2(0, 24), 50, Particles.SNOW, 110.0)
 		finished.emit()

@@ -4,12 +4,15 @@ extends Node2D
 
 signal finished
 
+var stage: Stage
 var player: Player
 var snowman: Snowman
 var hud: Hud
 
 
-func setup(p: Player, s: Snowman, h: Hud) -> void:
-	player = p
-	snowman = s
-	hud = h
+func setup(new_stage: Stage, new_hud: Hud) -> void:
+	stage = new_stage
+	player = stage.player
+	snowman = stage.snowman
+	hud = new_hud
+	z_index = 4
